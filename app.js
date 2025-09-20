@@ -20,6 +20,27 @@ app.use(morgan('dev'));
 app.use(cors());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// >>> Swagger cấu hình
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsdoc = require('swagger-jsdoc');
+
+const swaggerOptions = {
+  definition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'Product–Supplier API',
+      version: '1.0.0',
+      description: 'RESTful APIs cho quản lý Product & Supplier',
+    },
+    servers: [{ url: 'http://localhost:5000' }], // đổi port nếu khác
+  },
+  // Đường dẫn tới các file có comment @swagger
+  apis: ['./routes/*.js'],
+};
+const swaggerSpec = swaggerJsdoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+// <<< Hết Swagger
+
 // View engine
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -33,7 +54,7 @@ app.get('/', (req, res) => res.redirect('/suppliers'));
 
 // Lấy cấu hình từ .env
 const PORT = process.env.PORT || 3000;
-const MONGO_URI = process.env.MONGO_URI;   // ✅ Dùng trực tiếp biến MONGO_URI
+const MONGO_URI = process.env.MONGO_URI;
 
 console.log('MONGO_URI =', MONGO_URI);
 
