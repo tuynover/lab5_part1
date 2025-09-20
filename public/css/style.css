@@ -1,0 +1,38 @@
+/* public/css/style.css */
+
+/* Tô màu nền toàn trang nhẹ */
+body {
+  background-color: #f8f9fa;
+}
+
+/* Tùy chỉnh navbar */
+.navbar-brand {
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #ffd700 !important;  /* vàng nhạt khi hover */
+}
+
+/* Căn giữa thẻ card trong form login/register */
+.card {
+  margin: 0 auto;
+  max-width: 480px;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Bảng */
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid #ddd;
+  font-size: 0.9rem;
+  color: #6c757d;
+}

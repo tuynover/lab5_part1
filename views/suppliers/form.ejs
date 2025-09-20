@@ -1,0 +1,28 @@
+<% /* Expect locals: supplier (or null), formAction, formMethod ('POST' or 'PUT') */ %>
+<% layout('layout') %>
+
+<h2><%= supplier ? 'Edit Supplier' : 'New Supplier' %></h2>
+
+<form action="<%= formAction %>" method="POST" class="card p-3 col-md-6">
+  <% if (formMethod && formMethod !== 'POST') { %>
+    <input type="hidden" name="_method" value="<%= formMethod %>">
+  <% } %>
+
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input name="name" class="form-control" required value="<%= supplier ? supplier.name : '' %>">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Address</label>
+    <input name="address" class="form-control" value="<%= supplier ? supplier.address : '' %>">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input name="phone" class="form-control" value="<%= supplier ? supplier.phone : '' %>">
+  </div>
+
+  <button class="btn btn-success"><%= supplier ? 'Update' : 'Create' %></button>
+  <a class="btn btn-secondary" href="/suppliers">Cancel</a>
+</form>
